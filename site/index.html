@@ -1,12 +1,80 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>site</title>
-<style>html,body{margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}video,img{max-width:100vw;max-height:100vh;display:block}audio{width:90vw;max-width:640px}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160d26">
+  <meta name="description" content="Tung Tung Tung Sahur! The beat has arrived.">
+  <title>TUNG TUNG TUNG SAHUR!</title>
+  <style>
+    :root { color-scheme: dark; --cream:#fff3d1; --orange:#ff9b3d; --pink:#ff4b87; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; overflow-x:hidden; color:var(--cream); font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(ellipse at 50% 35%,#422257 0,#241632 45%,#100b1c 100%); }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.23; background-image:radial-gradient(#fff 1px,transparent 1px); background-size:37px 37px; mask-image:linear-gradient(to bottom,black,transparent 85%); }
+    main { position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:3rem 1.25rem 2rem; }
+    .eyebrow { margin:0 0 .6rem; color:#ffcf79; letter-spacing:.24em; font-size:.78rem; font-weight:900; text-transform:uppercase; }
+    h1 { margin:0; max-width:1000px; font-size:clamp(2.5rem,9vw,7.8rem); line-height:.91; font-weight:1000; letter-spacing:-.065em; text-transform:uppercase; color:var(--cream); text-shadow:0 5px 0 #8f3f55,0 10px 28px #ff713b66; }
+    h1 span { display:block; color:#ffab55; }
+    .scene { height:245px; width:min(100%,420px); position:relative; display:grid; place-items:center; margin:1.2rem 0 .2rem; }
+    .moon { position:absolute; width:180px; height:180px; border-radius:50%; background:#ffd77d; box-shadow:0 0 60px #ffbb5a77; opacity:.93; }
+    .drum { z-index:1; position:relative; width:155px; height:135px; border-radius:48% 48% 42% 42%; background:linear-gradient(90deg,#8a3f30,#e37a3c 22%,#ffb04d 50%,#e2763c 78%,#79332f); border:7px solid #4c2530; box-shadow:inset 0 7px 0 #ffd17c, inset 0 -10px 0 #6e2d39,0 20px 25px #09061488; animation:bob 1.7s ease-in-out infinite; }
+    .drum::before,.drum::after { content:""; position:absolute; left:8px; right:8px; height:11px; border-radius:50%; background:#ffe1a1; border:3px solid #6d3540; }
+    .drum::before { top:12px; }.drum::after { bottom:12px; }
+    .face { position:absolute; top:44px; left:0; right:0; font-size:36px; line-height:1; filter:drop-shadow(0 2px 0 #652e3a); }
+    .stick { z-index:2; position:absolute; width:12px; height:125px; border-radius:10px; top:29px; left:calc(50% + 60px); background:linear-gradient(90deg,#7b3d2e,#ffd18a,#a44f35); transform:rotate(37deg); transform-origin:top center; box-shadow:3px 5px 10px #10071888; animation:beat .72s ease-in-out infinite alternate; }
+    .stick::before { content:""; position:absolute; width:25px; height:20px; border-radius:50%; background:#ffe2a2; top:-9px; left:-6px; }
+    .spark { position:absolute; z-index:2; font-size:2rem; animation:twinkle 1.2s ease-in-out infinite alternate; }
+    .s1 { left:8%; top:23%; }.s2 { right:8%; top:28%; animation-delay:.4s; }.s3 { left:17%; bottom:14%; animation-delay:.7s; }
+    .tagline { margin:.3rem 0 1.2rem; font-size:clamp(1rem,2.4vw,1.35rem); color:#f5d8e5; }
+    button { appearance:none; border:0; border-radius:999px; padding:1rem 1.7rem; color:#32152e; background:linear-gradient(135deg,#ffd67c,#ff9c50); box-shadow:0 6px 0 #9c4a47,0 12px 26px #0005; font:900 1rem/1 system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; transition:transform .15s,filter .15s; }
+    button:hover { transform:translateY(-3px); filter:brightness(1.08); } button:active { transform:translateY(3px); box-shadow:0 2px 0 #9c4a47; }
+    button:focus-visible { outline:3px solid white; outline-offset:5px; }
+    .count { margin:1rem 0 0; min-height:1.5em; color:#ffcf79; font-weight:800; letter-spacing:.1em; }
+    .caption { margin:2.2rem 0 0; color:#a995b3; font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; }
+    .sound-wave { position:fixed; bottom:0; left:0; right:0; height:5px; background:linear-gradient(90deg,#ff4b87,#ffbd55,#8ce6c6,#ff4b87); background-size:200% 100%; animation:wave 3s linear infinite; }
+    @keyframes bob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-11px) rotate(2deg)} }
+    @keyframes beat { from{transform:rotate(24deg)} to{transform:rotate(50deg)} }
+    @keyframes twinkle { from{transform:scale(.75) rotate(-12deg);opacity:.65} to{transform:scale(1.2) rotate(12deg);opacity:1} }
+    @keyframes wave { to{background-position:200% 0} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; } }
+  </style>
 </head>
 <body>
-      <video src="Download28.mp4" controls autoplay loop playsinline></video>
+  <main>
+    <p class="eyebrow">🌙 The dawn patrol is here 🌙</p>
+    <h1>Tung Tung <span>Tung Sahur!</span></h1>
+    <div class="scene" aria-hidden="true">
+      <div class="moon"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+      <div class="drum"><div class="face">◉‿◉</div></div><div class="stick"></div>
+    </div>
+    <p class="tagline">Wake up, bestie. The beat waits for no one.</p>
+    <button id="tung" type="button">🥁 Make some noise</button>
+    <p class="count" id="count" aria-live="polite">TUNGS: 0</p>
+    <p class="caption">Officially unofficial Sahur sound system</p>
+  </main>
+  <div class="sound-wave" aria-hidden="true"></div>
+  <script>
+    let tungs = 0;
+    let audio;
+    const button = document.getElementById('tung');
+    const count = document.getElementById('count');
+    button.addEventListener('click', () => {
+      tungs += 1;
+      count.textContent = `TUNGS: ${tungs}`;
+      try {
+        audio ||= new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === 'suspended') audio.resume();
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(145, audio.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(48, audio.currentTime + .16);
+        gain.gain.setValueAtTime(.45, audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .2);
+        oscillator.connect(gain); gain.connect(audio.destination);
+        oscillator.start(); oscillator.stop(audio.currentTime + .2);
+      } catch (_) { /* Visual counter still works if audio is unavailable. */ }
+    });
+  </script>
 </body>
 </html>
